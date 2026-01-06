@@ -1,0 +1,66 @@
+{
+  "name": "campai",
+  "version": "1.0.0",
+  "description": "CamPaie - Gestion Simplifiée de Paie",
+  "main": "main.js",
+  "homepage": "./",
+  "author": "CamPaie Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:apk": "electron-builder --linux --publish never"
+  },
+  "build": {
+    "appId": "com.campai.app",
+    "productName": "CamPaie",
+    "files": [
+      "main.js",
+      "preload.js",
+      "../frontend/dist/**/*",
+      "../backend/logo.png",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "buildResources": "../backend"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "../backend/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CamPaie"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "../backend/logo.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "../backend/logo.png",
+      "category": "Office"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "electron-is-dev": "^3.0.1"
+  }
+}
